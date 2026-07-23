@@ -1,4 +1,5 @@
 import { getTodos } from "@/lib/todos";
+import { createTodo } from "./actions";
 
 export default async function TodosPage() {
   const todos = await getTodos();
@@ -9,6 +10,17 @@ export default async function TodosPage() {
   return (
     <>
       <h1>Todos Page</h1>
+
+      <form action={createTodo}>
+        <input
+          type="text"
+          name="title"
+          placeholder="New todo"
+          maxLength={120}
+        />
+
+        <button type="submit">Add</button>
+      </form>
 
       <ul>
         {todos.map((todo) => (
