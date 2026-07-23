@@ -1,11 +1,30 @@
 import { getTodos } from "@/lib/todos";
 import { createTodo, toggleTodoAction, deleteTodoAction } from "./actions";
+import Link from "next/link";
 
-export default async function TodosPage() {
+export default async function TodosPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ filter?: string }>;
+}) {
+  const params = await searchParams;
+  const filter = params.filter ?? "all";
+
   const todos = await getTodos();
   if (todos.length === 0) {
     return <p>No todos yet.</p>;
   }
+  const filteredTodos = todos.filter((todo) => {
+    if (filter === "active") {
+      return !todo.completed;
+    }
+
+    if (filter === "done") {
+      return todo.completed;
+    }
+
+    return true;
+  });
 
   return (
     <>
@@ -21,6 +40,15 @@ export default async function TodosPage() {
 
         <button type="submit">Add</button>
       </form>
+      <nav>
+        <Link href="/todos?filter=all">All</Link>
+        {" | "}
+
+        <Link href="/todos?filter=active">Active</Link>
+        {" | "}
+
+        <Link href="/todos?filter=done">Done</Link>
+      </nav>
 
       <ul>
         {todos.map((todo) => (
