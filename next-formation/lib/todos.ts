@@ -31,14 +31,13 @@ export function addTodo(title: string) {
 }
 
 export function toggleTodo(id: string) {
-  todos = todos.map((todo) =>
-    todo.id === id
-      ? {
-          ...todo,
-          completed: !todo.completed,
-        }
-      : todo
-  );
+  const todo = todos.find((todo) => todo.id === id);
+
+  if (!todo) {
+    return;
+  }
+
+  todo.completed = !todo.completed;
 }
 
 export function deleteTodo(id: string) {
