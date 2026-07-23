@@ -1,6 +1,6 @@
 "use server";
 
-import { addTodo, toggleTodo } from "@/lib/todos";
+import { addTodo, toggleTodo, deleteTodo } from "@/lib/todos";
 import { revalidatePath } from "next/cache";
 
 export async function createTodo(formData: FormData) {
@@ -27,6 +27,18 @@ export async function toggleTodoAction(formData: FormData) {
   }
 
   toggleTodo(id);
+
+  revalidatePath("/todos");
+}
+
+export async function deleteTodoAction(formData: FormData) {
+  const id = formData.get("id")?.toString();
+
+  if (!id) {
+    return;
+  }
+
+  deleteTodo(id);
 
   revalidatePath("/todos");
 }

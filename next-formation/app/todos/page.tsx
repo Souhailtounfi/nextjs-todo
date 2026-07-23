@@ -1,5 +1,5 @@
 import { getTodos } from "@/lib/todos";
-import { createTodo, toggleTodoAction } from "./actions";
+import { createTodo, toggleTodoAction, deleteTodoAction } from "./actions";
 
 export default async function TodosPage() {
   const todos = await getTodos();
@@ -24,7 +24,14 @@ export default async function TodosPage() {
 
       <ul>
         {todos.map((todo) => (
-          <li key={todo.id}>
+          <li
+            key={todo.id}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+            }}
+          >
             <form action={toggleTodoAction}>
               <input type="hidden" name="id" value={todo.id} />
 
@@ -37,6 +44,14 @@ export default async function TodosPage() {
               >
                 {todo.title}
               </span>
+            </form>
+
+            <form action={deleteTodoAction}>
+              <input type="hidden" name="id" value={todo.id} />
+
+              <button type="submit" aria-label="Supprimer le todo">
+                Delete
+              </button>
             </form>
           </li>
         ))}
