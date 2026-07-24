@@ -27,6 +27,8 @@ export default async function TodosPage({
     return true;
   });
 
+  const remainingTodos = todos.filter((todo) => !todo.completed).length;
+
   return (
     <>
       <h1>Todos Page</h1>
@@ -51,8 +53,10 @@ export default async function TodosPage({
         <Link href="/todos?filter=done">Done</Link>
       </nav>
 
+      <p>Remaining todos: {remainingTodos}</p>
+
       <ul>
-        {todos.map((todo) => (
+        {filteredTodos.map((todo) => (
           <li
             key={todo.id}
             style={{
