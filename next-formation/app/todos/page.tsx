@@ -31,7 +31,9 @@ export default async function TodosPage({
       <h1>Todos Page</h1>
 
       <form action={createTodo}>
+        <label htmlFor="title">New todo</label>
         <input
+          id="title"
           type="text"
           name="title"
           placeholder="New todo"
