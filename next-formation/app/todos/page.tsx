@@ -51,7 +51,7 @@ export default async function TodosPage({
       </nav>
 
       <ul>
-        {todos.map((todo) => (
+        {filteredTodos.map((todo) => (
           <li
             key={todo.id}
             style={{
