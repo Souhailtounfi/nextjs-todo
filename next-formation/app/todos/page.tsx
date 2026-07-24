@@ -10,7 +10,6 @@ export default async function TodosPage({
   const params = await searchParams;
   const filter = params.filter ?? "all";
 
-  await new Promise((resolve) => setTimeout(resolve, 3000)); //pour loading 3s
 
   const todos = await getTodos();
   if (todos.length === 0) {
